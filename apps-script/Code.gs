@@ -71,3 +71,7 @@ function doPost(e) {
     lock.releaseLock();
   }
 }
+
+function setup() {
+  sheet_();
+}
