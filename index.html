@@ -122,6 +122,13 @@ th{font-weight:500;color:var(--mute);font-size:14px}
 @media(max-width:600px){.top .x,.top .fx{display:none!important}.dots{display:none}.dec{grid-template-columns:minmax(0,1fr)}.choice .btn{flex:1;min-width:0}.steps{grid-template-columns:minmax(0,1fr)}.pair{grid-template-columns:1fr}
 table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--mute)}}
 @media(prefers-reduced-motion:no-preference){.deck{scroll-behavior:smooth}}
+.logh{margin-top:40px}
+.lg-e{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0;background:var(--card)}
+.lg-e .lg-h{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;margin-bottom:8px}
+.lg-e .lg-h b{font-size:16px}
+.lg-e table{width:100%;margin:8px 0}
+.lg-e code{direction:ltr;unicode-bidi:isolate;word-break:break-all}
+.lg-e .meta{margin:4px 0}
 </style>
 </head>
 <body>
@@ -338,6 +345,9 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
       <h2>מה הוחלט</h2>
       <table class="stack"><thead><tr><th>החלטה</th><th>סטטוס</th><th>הערה / הצעה</th><th>עודכן</th></tr></thead><tbody id="sum"></tbody></table>
       <p class="banner" id="conn">מתחבר לשמירה המשותפת…</p>
+      <h2 class="logh">יומן ביצוע</h2>
+      <p class="meta">כל שינוי שבוצע באתר: מה היה לפני, מה אחרי, איך בדקנו ואיך מחזירים אחורה.</p>
+      <div id="log"><p class="meta">טוען…</p></div>
     </div>
   </section>
 </main>
@@ -413,6 +423,21 @@ const load=async()=>{
     conn.textContent='ההחלטות נשמרות ומשותפות לכל מי שפותח את הדף. עודכן '+fmt(Date.now())+'.';
   }catch(_){clearTimeout(tm);conn.textContent='לא הצלחנו לטעון החלטות שמורות. רעננו את הדף.';}
 };
+
+// Change log: every change made on the site, read from log.json in this repo.
+const LOGNAME={sambucus:'1 · סמבוק / מנדרינה','hericium-page':'2 · רעמת האריה – עמוד הצמח','hericium-titles':'3 · רעמת האריה – מוצרים','vitex-titles':'4 · שיח אברהם','herb-meta':'5 · עמודי צמחים'};
+const cell=v=>{v=String(v??'');return /^(https?:|\/)/.test(v)||/^[\w֐-׿-]+$/.test(v)&&v.includes('-')?'<code>'+esc(v)+'</code>':esc(v)};
+fetch('log.json?'+Date.now()).then(r=>r.json()).then(j=>{
+  const es=(j.entries||[]).slice().sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+  const box=document.getElementById('log');
+  if(!es.length){box.innerHTML='<p class="meta">עוד לא בוצעו שינויים באתר.</p>';return;}
+  box.innerHTML=es.map(e=>{const d=new Date(e.at);const when=isNaN(d)?'':d.toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit',year:'numeric'})+' '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
+    const st=e.status==='done'?'<span class="chip go">בוצע</span>':e.status==='rolled-back'?'<span class="chip no">הוחזר</span>':'<span class="chip wait">מתוכנן</span>';
+    return `<article class="lg-e"><div class="lg-h">${st}<b>${esc(LOGNAME[e.item]||e.item)}</b><span class="meta">${esc(when)}${e.by?' · '+esc(e.by):''}</span></div>
+    <p>${esc(e.action)}</p>
+    <table class="stack"><thead><tr><th>מה</th><th>לפני</th><th>אחרי</th></tr></thead><tbody>${(e.changes||[]).map(c=>`<tr><td data-l="מה">${esc(c.what)}</td><td data-l="לפני">${cell(c.before)}</td><td data-l="אחרי">${cell(c.after)}</td></tr>`).join('')}</tbody></table>
+    ${e.check?`<p class="meta"><b>בדיקה:</b> ${esc(e.check)}</p>`:''}${e.rollback?`<p class="meta"><b>החזרה אחורה:</b> ${esc(e.rollback)}</p>`:''}</article>`}).join('');
+}).catch(()=>{document.getElementById('log').innerHTML='<p class="meta">לא הצלחנו לטעון את יומן הביצוע.</p>'});
 load();setInterval(()=>{if(!document.hidden)load()},60000);
 }
 </script>
