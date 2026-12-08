@@ -1,3 +1,40 @@
 {
-  "entries": []
+  "entries": [
+    {
+      "item": "sambucus",
+      "at": "2026-12-08T21:49Z",
+      "status": "done",
+      "by": "Finext",
+      "action": "עמוד המנדרינה הועבר מה-URL של הסמבוק ל-URL משלו. ה-URL הישן מפנה בהפניית 301 לעמוד הסמבוק התקין. שני מוצרים שקישרו למנדרינה דרך ה-URL הישן מקשרים עכשיו ל-URL החדש.",
+      "changes": [
+        {
+          "what": "URL של עמוד המנדרינה (פוסט 17497)",
+          "before": "/blog/herbs/סמבוק-שחור-sambucus-nigra/",
+          "after": "/blog/herbs/מנדרינה-סינית-citrus-reticulata/"
+        },
+        {
+          "what": "הפניית 301 מה-URL הישן",
+          "before": "אין (העמוד הציג מנדרינה)",
+          "after": "/blog/herbs/sambucus-nigra-סמבוק-שחור/"
+        },
+        {
+          "what": "קישור בטאב המוצר \"מרקחת תימוס\"",
+          "before": "/blog/herbs/סמבוק-שחור-sambucus-nigra/",
+          "after": "/blog/herbs/מנדרינה-סינית-citrus-reticulata/"
+        },
+        {
+          "what": "קישור בטאב המוצר \"טאנג הידרסטיס-פיסטסיה\"",
+          "before": "/blog/herbs/סמבוק-שחור-sambucus-nigra/",
+          "after": "/blog/herbs/מנדרינה-סינית-citrus-reticulata/"
+        },
+        {
+          "what": "H1 ו-Meta Title של המנדרינה",
+          "before": "מנדרינה סינית | Citrus reticulate",
+          "after": "ללא שינוי (לא נכלל בסבב הזה)"
+        }
+      ],
+      "check": "URL ישן מחזיר 301 לעמוד הסמבוק. URL חדש מחזיר 200, וה-canonical מצביע עליו. ה-Sitemap של Yoast מציג את ה-URL החדש ולא את הישן. שני המוצרים מקשרים ל-URL החדש. מטמון Breeze ו-Varnish נוקה. בעוד שבועיים: בדיקת ביטויי הסמבוק ב-Search Console.",
+      "rollback": "גיבוי בשרת: ~/bak-20261208/item1-sambucus-before.json. להחזרה: להחזיר את ה-Slug של פוסט 17497, למחוק את ה-_wp_old_slug מפוסט 17281, ולהחזיר את הקישורים בטאבים של מוצרים 3559 ו-5450."
+    }
+  ]
 }
