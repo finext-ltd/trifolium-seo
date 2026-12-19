@@ -81,6 +81,32 @@
       ],
       "check": "ה-title, ה-meta description וה-og:title בקוד של שלושת העמודים החיים תואמים את הטקסטים החדשים. מטמון Breeze, Varnish ו-Redis נוקה. אחרי ריצת הייבוא מ-SAP: לוודא שהערכים נשארו. בעוד 3–4 שבועות: לבדוק ב-Search Console איזה עמוד מופיע לכל ביטוי של שיח אברהם.",
       "rollback": "גיבוי בשרת: ~/bak-20261214/item4-vitex-before.json. להחזרה: למחוק את _yoast_wpseo_title ו-_yoast_wpseo_metadesc ממוצרים 4387, 10073 ו-4345 ולשמור את המוצרים מחדש."
+    },
+    {
+      "item": "herb-meta",
+      "at": "2026-12-19T20:43Z",
+      "status": "done",
+      "by": "Finext",
+      "action": "חלק א' של החלטה 5: סיומת ה-Meta Title בכל עמודי הצמחים קוצרה דרך תבנית אחת ב-Yoast. עמודים מסוגים אחרים (מוצרים, פוסטים, עמודים) לא השתנו. חלק ב', 10 ה-Meta Descriptions, יישלח לאישורכם לפני שהוא עולה.",
+      "changes": [
+        {
+          "what": "תבנית Meta Title לעמודי צמחים (Yoast, 147 עמודים)",
+          "before": "%%title%% %%page%% %%sep%% %%sitename%%",
+          "after": "%%title%% %%page%% | טריפוליום"
+        },
+        {
+          "what": "דוגמה: ארניקה",
+          "before": "ארניקה | Arnica montana - טריפוליום - בית מרקחת לצמחי מרפא",
+          "after": "ארניקה | Arnica montana | טריפוליום"
+        },
+        {
+          "what": "מוצרים, פוסטים ועמודים",
+          "before": "שם + \" - טריפוליום - בית מרקחת לצמחי מרפא\"",
+          "after": "ללא שינוי"
+        }
+      ],
+      "check": "ה-title וה-og:title בארניקה, קצח וסמבוק מסתיימים ב-\"| טריפוליום\". עמוד הבלוג ומוצר לדוגמה לא השתנו. מטמון Breeze, Varnish ו-Redis נוקה. בעוד 4 שבועות: השוואת אחוז ההקלקה בעמודי הצמחים ב-Search Console.",
+      "rollback": "גיבוי בשרת: ~/bak-20261219/wpseo_titles-before.json. להחזרה: להחזיר את title-herbs ל-\"%%title%% %%page%% %%sep%% %%sitename%%\" ב-Yoast (מראה החיפוש > סוגי תוכן > צמחים)."
     }
   ]
 }
