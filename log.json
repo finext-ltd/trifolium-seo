@@ -1,4 +1,31 @@
 {
+  "status": {
+    "sambucus": {
+      "state": "done",
+      "label": "בוצע · 08.12",
+      "next": "נשאר: בדיקת ביטויי הסמבוק ב-Search Console ב-22.12."
+    },
+    "hericium-page": {
+      "state": "done",
+      "label": "בוצע · 19.12",
+      "next": "נשאר: בדיקת המיקום על \"פטריית רעמת האריה\" באמצע ינואר."
+    },
+    "hericium-titles": {
+      "state": "blocked",
+      "label": "ממתין להחלטה",
+      "next": "הייבוא מ-SAP מחליף את שמות המוצרים באתר כל שעה, ולכן שינוי שם באתר לא יחזיק. צריך להחליט: לשנות את השם ב-SAP, או שננעל את השם באתר."
+    },
+    "vitex-titles": {
+      "state": "partial",
+      "label": "בוצע חלקית · 14.12",
+      "next": "Meta Title ו-Meta Description עלו לשלושת המוצרים. שם המוצר (H1) של הכמוסות מחכה לאותה החלטה על SAP כמו בהחלטה 3."
+    },
+    "herb-meta": {
+      "state": "done",
+      "label": "בוצע · 19.12",
+      "next": "נשאר: השוואת אחוז ההקלקה של עמודי הצמחים ב-Search Console באמצע ינואר."
+    }
+  },
   "entries": [
     {
       "item": "sambucus",

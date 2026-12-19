@@ -122,6 +122,11 @@ th{font-weight:500;color:var(--mute);font-size:14px}
 @media(max-width:600px){.top .x,.top .fx{display:none!important}.dots{display:none}.dec{grid-template-columns:minmax(0,1fr)}.choice .btn{flex:1;min-width:0}.steps{grid-template-columns:minmax(0,1fr)}.pair{grid-template-columns:1fr}
 table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--mute)}}
 @media(prefers-reduced-motion:no-preference){.deck{scroll-behavior:smooth}}
+.chip.part{background:#E9A23B;color:#1C1919}.chip.block{background:none;color:var(--magt);border:2px solid var(--mag);padding:0 10px}
+.stbox{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:4px 0 14px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.stbox .k{font:500 13px Rubik;color:var(--mute)}.stbox p{margin:0;flex:1 1 320px;font-size:15px}
+.stbox.done{border-color:var(--teal)}.stbox.part{border-color:#E9A23B}.stbox.block{border-color:var(--mag)}
+.progress{font:500 16px Rubik;margin:0 0 12px}
 .logh{margin-top:40px}
 .lg-e{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0;background:var(--card)}
 .lg-e .lg-h{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;margin-bottom:8px}
@@ -342,8 +347,9 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <section class="slide" data-name="סיכום">
     <div class="wrap">
       <div class="hd"><span class="num">סיכום סבב 1</span></div>
-      <h2>מה הוחלט</h2>
-      <table class="stack"><thead><tr><th>החלטה</th><th>סטטוס</th><th>הערה / הצעה</th><th>עודכן</th></tr></thead><tbody id="sum"></tbody></table>
+      <h2>איפה כל החלטה עומדת</h2>
+      <p class="progress" id="progress"></p>
+      <table class="stack"><thead><tr><th>החלטה</th><th>ההחלטה שלכם</th><th>ביצוע</th><th>מה נשאר</th><th>הערה / הצעה</th></tr></thead><tbody id="sum"></tbody></table>
       <p class="banner" id="conn">מתחבר לשמירה המשותפת…</p>
       <h2 class="logh">יומן ביצוע</h2>
       <p class="meta">כל שינוי שבוצע באתר: מה היה לפני, מה אחרי, איך בדקנו ואיך מחזירים אחורה.</p>
@@ -409,7 +415,22 @@ document.querySelectorAll('[data-dec]').forEach(el=>{
     }catch(err){sv.disabled=false;st.textContent='לא נשמר. בדקו את החיבור ונסו שוב.';}
   };
 });
-const renderSum=()=>{document.getElementById('sum').innerHTML=ITEMS.map(it=>{const d=state[it.id]||{};const c=d.status==='go'?'<span class="chip go">GO</span>':d.status==='nogo'?'<span class="chip no">NO-GO</span>':'<span class="chip wait">ממתין</span>';return`<tr><td>${esc(it.t)}</td><td>${c}</td><td>${esc(d.note)}</td><td>${esc(fmt(d.at))}${d.name?'<br><span class="meta">'+esc(d.name)+'</span>':''}</td></tr>`}).join('');};
+
+// Execution status per decision, from log.json "status".
+const STATUS={};
+const stChip=x=>`<span class="chip ${x.state==='done'?'go':x.state==='partial'?'part':x.state==='blocked'?'block':'wait'}">${esc(x.label)}</span>`;
+const paintStatus=()=>{
+  document.querySelectorAll('section.slide[data-id]').forEach(sec=>{
+    const x=STATUS[sec.dataset.id];if(!x)return;
+    let b=sec.querySelector('.stbox');
+    if(!b){b=document.createElement('div');const hd=sec.querySelector('.hd');hd.insertAdjacentElement('afterend',b);}
+    b.className='stbox '+(x.state==='done'?'done':x.state==='partial'?'part':x.state==='blocked'?'block':'');
+    b.innerHTML=`<span class="k">סטטוס ביצוע</span>${stChip(x)}<p>${esc(x.next)}</p>`;
+  });
+  const ids=ITEMS.map(i=>i.id),done=ids.filter(i=>STATUS[i]?.state==='done').length,part=ids.filter(i=>STATUS[i]?.state==='partial').length,blk=ids.filter(i=>STATUS[i]?.state==='blocked').length;
+  const pr=document.getElementById('progress');if(pr)pr.textContent=`${done} מתוך ${ids.length} בוצעו`+(part?` · ${part} חלקית`:'')+(blk?` · ${blk} ממתינה להחלטה שלכם`:'');
+};
+const renderSum=()=>{document.getElementById('sum').innerHTML=ITEMS.map(it=>{const d=state[it.id]||{};const c=d.status==='go'?'<span class="chip go">GO</span>':d.status==='nogo'?'<span class="chip no">NO-GO</span>':'<span class="chip wait">ממתין</span>';const x=STATUS[it.id];return`<tr><td data-l="החלטה">${esc(it.t)}</td><td data-l="ההחלטה שלכם">${c}${d.name?'<br><span class="meta">'+esc(d.name)+' · '+esc(fmt(d.at))+'</span>':''}</td><td data-l="ביצוע">${x?stChip(x):'<span class="chip wait">טרם בוצע</span>'}</td><td data-l="מה נשאר">${x?esc(x.next):''}</td><td data-l="הערה">${esc(d.note)}</td></tr>`}).join('');};
 renderSum();
 const conn=document.getElementById('conn');
 const load=async()=>{
@@ -428,6 +449,7 @@ const load=async()=>{
 const LOGNAME={sambucus:'1 · סמבוק / מנדרינה','hericium-page':'2 · רעמת האריה – עמוד הצמח','hericium-titles':'3 · רעמת האריה – מוצרים','vitex-titles':'4 · שיח אברהם','herb-meta':'5 · עמודי צמחים'};
 const cell=v=>{v=String(v??'');return /^(https?:|\/)/.test(v)||/^[\w֐-׿-]+$/.test(v)&&v.includes('-')?'<code>'+esc(v)+'</code>':esc(v)};
 fetch('log.json?'+Date.now()).then(r=>r.json()).then(j=>{
+  Object.assign(STATUS,j.status||{});paintStatus();renderSum();
   const es=(j.entries||[]).slice().sort((a,b)=>String(b.at).localeCompare(String(a.at)));
   const box=document.getElementById('log');
   if(!es.length){box.innerHTML='<p class="meta">עוד לא בוצעו שינויים באתר.</p>';return;}
