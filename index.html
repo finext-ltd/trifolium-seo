@@ -158,14 +158,21 @@ body{overflow:auto}
     <span class="x">×</span>
     <img class="fx fx-d" src="img/finext-logo.svg" alt="Finext"><img class="fx fx-w" src="img/finext-logo-wh.svg" alt="">
   </div>
-  <nav class="rsw" aria-label="סבבים"><a href="./" class="h" aria-current=page>כל הסבבים</a><a href="round1.html">סבב 1</a><a href="round2.html">סבב 2</a></nav>
+  <nav class="rsw" aria-label="סבבים"><a href="./" class="h" aria-current=page>כל הסבבים</a><a href="round1.html">סבב 1</a><a href="round2.html">סבב 2</a><a href="round3.html">סבב 3</a></nav>
   <div class="sp"></div>
 </header>
 <main class="hub">
   <h1><b>GO</b> / <i>NO-GO</i></h1>
   <p class="lead">הקידום האורגני של טריפוליום, סבב אחרי סבב. בכל סבב 5 החלטות: אנחנו מציעים, אתם מחליטים, ואנחנו מיישמים ומדווחים.</p>
   <div class="rounds">
-    <a class="rc new" href="round2.html">
+    <a class="rc new" href="round3.html">
+      <span class="k">סבב 3 · פתוח להחלטות</span>
+      <h2>צמחים, מאמרים ומדידה</h2>
+      <ul><li>הסרת קישורים למוצרים מ-2 מאמרים</li><li>אכינצאה: כתיב ושדרוג עמוד הצמח</li><li>Meta ל-20 עמודי צמחים נוספים</li><li>6 מאמרים: Meta, H2 ואשווגנדה</li><li>ניקוי המדידה ב-Google Analytics</li></ul>
+      <div class="pr" data-round="r3"></div>
+      <span class="go-l">לסבב 3 ←</span>
+    </a>
+    <a class="rc" href="round2.html">
       <span class="k">סבב 2 · פתוח להחלטות</span>
       <h2>מוצרים, דף הבית וניקיון</h2>
       <ul><li>Meta ל-10 המוצרים הכי נצפים (משחת ארניקה)</li><li>ולריאן: עמוד הצמח מול המוצר</li><li>דף הבית ו-Schema של העסק</li><li>ניקוי 8 עמודים פנימיים מגוגל</li><li>שמן לשיער: תיאור מוצר</li></ul>
@@ -187,7 +194,7 @@ body{overflow:auto}
 {
 // Old links to the round 1 deck (e.g. /#s3) keep working.
 if(/^#s\d+$/.test(location.hash))location.replace('round1.html'+location.hash);
-const IDS={r1:['sambucus','hericium-page','hericium-titles','vitex-titles','herb-meta'],r2:['prod-meta','valerian','home-org','junk-urls','hair-oil']};
+const IDS={r1:['sambucus','hericium-page','hericium-titles','vitex-titles','herb-meta'],r2:['prod-meta','valerian','home-org','junk-urls','hair-oil'],r3:['no-product-links','echinacea','herb-meta-2','blog-articles','ga4-clean']};
 const chip=(c,t)=>`<span class="chip ${c}">${t}</span>`;
 const paint=(st,dec)=>{document.querySelectorAll('[data-round]').forEach(el=>{const r=el.dataset.round,ids=IDS[r];
   const done=ids.filter(i=>st[i]?.state==='done').length,part=ids.filter(i=>st[i]?.state==='partial').length,blk=ids.filter(i=>st[i]?.state==='blocked').length;
@@ -196,7 +203,7 @@ const paint=(st,dec)=>{document.querySelectorAll('[data-round]').forEach(el=>{co
 const st={},dec={};
 fetch('log.json?'+Date.now()).then(r=>r.json()).then(j=>{Object.assign(st,j.status||{});paint(st,dec)}).catch(()=>{});
 const E=window.GNG_ENDPOINT||'';
-if(E)['r1','r2'].forEach(r=>fetch(E+'?round='+r).then(x=>x.json()).then(j=>{dec[r]=j.decisions||{};paint(st,dec)}).catch(()=>{}));
+if(E)Object.keys(IDS).forEach(r=>fetch(E+'?round='+r).then(x=>x.json()).then(j=>{dec[r]=j.decisions||{};paint(st,dec)}).catch(()=>{}));
 paint(st,dec);
 }
 </script>

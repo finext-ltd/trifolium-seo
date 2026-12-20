@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סבב 3 · טריפוליום GO / NO-GO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: work memo between agency and client, crisp, decisive, friendly
+   IDEA: a sign-off sheet: each slide is one proposal with evidence and a stamp box
+   PICTURE: the real screenshot of the problem, large, with its URL as caption
+   COLOUR+TYPE: Finext black #1C1919 + magenta #CF377A, Trifolium teal #5DADAA; Rubik
+   LAYOUT: horizontal snap deck; text column + evidence column; decision bar at bottom */
+:root{color-scheme:light dark;
+--bg:light-dark(#F4F4F2,#0F0E0E);--card:light-dark(#FFFFFF,#1A1818);--ink:light-dark(#1C1919,#F2F0F0);--mute:light-dark(#5E5858,#B3ABAB);
+--line:light-dark(#E3E0E0,#2E2A2A);--mag:#CF377A;--magt:light-dark(#B02A66,#E35A97);--teal:#5DADAA;--tealt:light-dark(#2E7E7A,#7CC7C3);--tealbg:light-dark(#E6F3F2,#13302F);--magbg:light-dark(#FBE9F1,#3A1426)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow:hidden}
+a{color:var(--tealt)}
+.top{display:flex;align-items:center;gap:14px;padding:10px max(3vw,16px);border-bottom:1px solid var(--line);background:var(--card);height:56px}
+.top .lg{display:flex;align-items:center;gap:12px}
+.top img.tri{height:32px;border-radius:4px}
+.top .fx{height:16px}.fx-d{display:block}.fx-w{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fx-d{display:none}:root:not([data-theme=light]) .fx-w{display:block}}
+:root[data-theme=dark] .fx-d{display:none}:root[data-theme=dark] .fx-w{display:block}
+.top .x{color:var(--mute);font-weight:300}
+.top .sp{flex:1}
+.nav{display:flex;gap:6px;align-items:center}
+.nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.nav button:focus-visible,.btn:focus-visible,textarea:focus-visible,.dots button:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.dots{display:flex;gap:6px}
+.dots button{width:30px;height:30px;border-radius:15px;border:1px solid var(--line);background:none;color:var(--mute);font:500 13px Rubik;cursor:pointer}
+.dots button[aria-current=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.deck{height:calc(100% - 56px);display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 40px}
+.wrap{max-width:1240px;margin:0 auto}
+/* cover */
+.cover{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.cover .brand{display:flex;align-items:center;gap:18px;margin-bottom:28px}
+.cover .brand img.tri{height:56px;border-radius:6px}.cover .brand .fx{height:28px}
+.cover h1{font:700 clamp(36px,6vw,64px)/1.05 Rubik;margin:0 0 6px;letter-spacing:-.5px}
+.cover h1 b{color:var(--teal)}.cover h1 i{font-style:normal;color:var(--mag)}
+.cover .sub{font:300 clamp(18px,2.2vw,24px)/1.4 Rubik;color:var(--mute);margin:0 0 30px;max-width:46ch}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:28px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.step strong{display:block;font-size:17px;margin-bottom:4px}
+.step span{color:var(--mute);font-size:14.5px}
+.step .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--card);font-weight:700;font-size:14px;margin-bottom:8px}
+.go-c{color:var(--tealt)}.no-c{color:var(--magt)}
+.meta{color:var(--mute);font-size:14px}
+.rules{background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--teal);border-radius:12px;padding:12px 16px;margin-bottom:16px;max-width:760px}
+.rules strong{display:block;margin-bottom:4px}.rules ol{margin:0;padding-inline-start:20px;color:var(--mute)}
+.gl dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:6px 0 0;font-size:14.5px}
+.gl dt{font-weight:500;direction:ltr;text-align:right}.gl dd{margin:0;color:var(--mute)}
+.ft{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:4px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ft th,.ft td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.ft th{font-size:13px;color:var(--mute);font-weight:500}
+.ft td:first-child{font-weight:500;white-space:nowrap}
+.ft td:nth-child(2){color:var(--mute)}
+.ft code{direction:ltr;unicode-bidi:isolate;font-size:12.5px;word-break:break-all}
+.after-list{margin-top:8px!important}
+.startbtn{align-self:flex-start;border:0;border-radius:42px;background:var(--mag);color:#fff;font:500 17px Rubik;padding:12px 26px;cursor:pointer;min-height:44px}
+/* decision slide */
+.hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 16px;margin-bottom:6px}
+.num{font:300 15px Rubik;color:var(--mute)}
+.tag{font-size:13px;font-weight:500;border-radius:20px;padding:3px 12px;background:var(--magbg);color:var(--magt)}
+.tag.t2{background:var(--tealbg);color:var(--tealt)}
+h2{font:700 clamp(26px,3.4vw,40px)/1.1 Rubik;margin:2px 0 10px;text-wrap:balance}
+.kws{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.kw{font-size:13.5px;border:1px solid var(--line);border-radius:20px;padding:3px 10px;background:var(--card)}
+.kw em{font-style:normal;color:var(--mute);margin-inline-start:6px;direction:ltr;unicode-bidi:isolate}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px;align-items:start}
+.txt section{margin-bottom:16px}
+.txt h3{font:500 15px Rubik;color:var(--mute);margin:0 0 4px}
+.txt p{margin:0}
+.txt ul{margin:0;padding-inline-start:20px}.txt li{margin-bottom:3px}
+.links{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.links a{display:inline-flex;gap:8px;align-items:baseline;text-decoration:none;font-weight:500}
+.links a span{color:var(--mute);font-weight:400;font-size:13px;direction:ltr;unicode-bidi:isolate;word-break:break-all}
+.ev{display:grid;gap:12px}
+.shot{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.shot button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{padding:8px 12px;font-size:13.5px;color:var(--mute);border-top:1px solid var(--line)}
+.shot figcaption b{color:var(--ink);font-weight:500}
+.shot figcaption code{direction:ltr;unicode-bidi:isolate;font-size:12.5px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mark{position:relative}
+.mark::after{content:"";position:absolute;border:3px solid var(--mag);border-radius:8px;inset:var(--i)}
+/* decision bar */
+.dec{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 18px;align-items:start}
+.dec .q{grid-column:1/-1;font-weight:500;font-size:17px}
+.choice{display:flex;gap:10px}
+.btn{min-height:48px;min-width:118px;border-radius:42px;border:2px solid var(--line);background:none;color:var(--ink);font:700 17px Rubik;cursor:pointer;padding:0 18px}
+.btn.go[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.no[aria-pressed=true]{background:var(--mag);border-color:var(--mag);color:#fff}
+.btn.go:hover{border-color:var(--teal)}.btn.no:hover{border-color:var(--mag)}
+.note label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+textarea{width:100%;min-height:76px;font:16px/1.5 Rubik;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+.save{min-height:44px;border:0;border-radius:42px;background:var(--ink);color:var(--card);font:500 15px Rubik;padding:0 20px;cursor:pointer}
+.save:disabled{opacity:.45;cursor:default}
+.st{font-size:13.5px;color:var(--mute)}
+.nm{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.nm input{font:16px Rubik;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;width:170px}
+.nm input:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+/* summary */
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+th,td{padding:12px 14px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mute);font-size:14px}
+.chip{display:inline-block;border-radius:20px;padding:2px 12px;font-weight:700;font-size:14px;white-space:nowrap}
+.chip.go{background:var(--teal);color:#fff}.chip.no{background:var(--mag);color:#fff}.chip.wait{background:var(--line);color:var(--mute)}
+.banner{margin-top:14px;font-size:14px;color:var(--mute)}
+.lb{position:fixed;inset:0;background:rgba(10,8,8,.88);display:none;place-items:center;padding:16px;z-index:9;cursor:zoom-out}
+.lb.on{display:grid}.lb img{max-width:100%;max-height:100%;border-radius:8px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.top .x,.top .fx{display:none!important}.dots{display:none}.dec{grid-template-columns:minmax(0,1fr)}.choice .btn{flex:1;min-width:0}.steps{grid-template-columns:minmax(0,1fr)}.pair{grid-template-columns:1fr}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--mute)}}
+@media(prefers-reduced-motion:no-preference){.deck{scroll-behavior:smooth}}
+.chip.part{background:#E9A23B;color:#1C1919}.chip.block{background:none;color:var(--magt);border:2px solid var(--mag);padding:0 10px}
+.stbox{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:4px 0 14px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.stbox .k{font:500 13px Rubik;color:var(--mute)}.stbox p{margin:0;flex:1 1 320px;font-size:15px}
+.stbox.done{border-color:var(--teal)}.stbox.part{border-color:#E9A23B}.stbox.block{border-color:var(--mag)}
+.progress{font:500 16px Rubik;margin:0 0 12px}
+.logh{margin-top:40px}
+.lg-e{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0;background:var(--card)}
+.lg-e .lg-h{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;margin-bottom:8px}
+.lg-e .lg-h b{font-size:16px}
+.lg-e table{width:100%;margin:8px 0}
+.lg-e code{direction:ltr;unicode-bidi:isolate;word-break:break-all}
+.lg-e .meta{margin:4px 0}
+.rsw{display:flex;gap:4px;margin-inline-start:8px;padding:3px;border:1px solid var(--line);border-radius:20px}.rsw a{font:500 13px Rubik;color:var(--mute);text-decoration:none;padding:4px 12px;border-radius:16px;white-space:nowrap}.rsw a[aria-current=page]{background:var(--ink);color:var(--card)}@media(max-width:640px){.rsw a.h{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="lg">
+    <img class="tri" src="img/trifolium-header-logo.png" alt="Trifolium">
+    <span class="x">×</span>
+    <img class="fx fx-d" src="img/finext-logo.svg" alt="Finext"><img class="fx fx-w" src="img/finext-logo-wh.svg" alt="">
+  </div>
+  <nav class="rsw" aria-label="סבבים"><a href="./" class="h">כל הסבבים</a><a href="round1.html">סבב 1</a><a href="round2.html">סבב 2</a><a href="round3.html" aria-current=page>סבב 3</a></nav>
+  <div class="sp"></div>
+  <nav class="dots" id="dots" aria-label="שקפים"></nav>
+  <div class="nav"><button id="prev" aria-label="השקף הקודם">→</button><button id="next" aria-label="השקף הבא">←</button></div>
+</header>
+
+<main class="deck" id="deck">
+  <!-- 0 cover -->
+  <section class="slide" data-name="פתיחה">
+    <div class="wrap cover">
+      <div class="brand"><img class="tri" src="img/trifolium-header-logo.png" alt="Trifolium"><span class="x">×</span><img class="fx fx-d" src="img/finext-logo.svg" alt="Finext"><img class="fx fx-w" src="img/finext-logo-wh.svg" alt=""></div>
+      <h1><b>GO</b> / <i>NO-GO</i></h1>
+      <p class="sub">שיטת העבודה שלנו לקידום האורגני של טריפוליום: כל שינוי באתר עובר דרככם לפני שהוא קורה.</p>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><strong>אנחנו מציעים</strong><span>שקף אחד לכל שינוי: מה מצאנו, צילום מסך, קישורים ומה בדיוק נעשה.</span></div>
+        <div class="step"><div class="n">2</div><strong>אתם מחליטים</strong><span>לוחצים <b class="go-c">GO</b> או <b class="no-c">NO-GO</b>. אפשר לכתוב הערה בכל מקרה.</span></div>
+        <div class="step"><div class="n">3</div><strong>אחרי <span class="go-c">GO</span> – אנחנו מיישמים</strong><span>מגבים, מיישמים, בודקים באתר וב-Search Console, ומדווחים בחזרה באותו שקף.</span></div>
+        <div class="step"><div class="n">4</div><strong>אחרי <span class="no-c">NO-GO</span> – אתם מציעים</strong><span>כתבו מה מפריע או מה הייתם עושים אחרת, ונחזור עם גרסה מעודכנת.</span></div>
+      </div>
+      <div class="rules"><strong>כללי עבודה קבועים</strong><ol><li>מאמרים ועמודי צמחים לא מקשרים למוצרים ספציפיים ולא ממליצים עליהם. מאמר על צמח נשאר מידע בלבד.</li></ol></div>
+      <div class="rules gl"><strong>מונחים שמופיעים בשקפים</strong><dl>
+        <dt>Meta Title</dt><dd>הכותרת שגוגל מציג בתוצאות החיפוש ובלשונית הדפדפן. לא מופיעה בתוך העמוד.</dd>
+        <dt>H1</dt><dd>הכותרת הראשית שמופיעה בעמוד עצמו. בעמוד מוצר זה שם המוצר.</dd>
+        <dt>H2</dt><dd>כותרות המשנה בתוך העמוד.</dd>
+        <dt>Meta Description</dt><dd>שתי השורות שגוגל מציג מתחת ל-Meta Title. לא מופיעות בעמוד.</dd>
+        <dt>URL / Slug</dt><dd>כתובת העמוד. Slug הוא החלק שאחרי הדומיין.</dd>
+        <dt>הפניית 301</dt><dd>מעבר אוטומטי וקבוע מכתובת ישנה לכתובת חדשה.</dd>
+      </dl></div>
+      <p class="meta">סבב 3 · 5 החלטות · הנתונים מ-Google Search Console ו-Google Analytics · <a href="./">כל הסבבים ›</a></p>
+      <button class="startbtn" data-go="1">לשקף הראשון ←</button>
+    </div>
+  </section>
+
+  <!-- 1 no-product-links -->
+  <section class="slide" data-name="קישורים למוצרים" data-id="no-product-links">
+    <div class="wrap">
+      <div class="hd"><span class="num">החלטה 1 מתוך 5</span><span class="tag">כלל העבודה</span></div>
+      <h2>2 מאמרים עדיין ממליצים על מוצרים ספציפיים</h2>
+      <div class="kws"><span class="kw">9 קישורים למוצרים</span><span class="kw">2 מאמרים</span><span class="kw">147 עמודי צמחים נקיים</span><span class="kw" style="border-style:dashed">Search Console · 3 חודשים</span></div>
+      <div class="grid">
+        <div class="txt">
+          <section><h3>מה מצאנו</h3><p>בדקנו את כל 147 עמודי הצמחים ואת 23 המאמרים לפי הכלל שקבענו: מאמר מסביר, לא ממליץ על מוצר. עמודי הצמחים נקיים. נמצאו 2 מאמרים עם 9 קישורים לעמודי מוצרים:</p><p style="margin-top:8px">"5 דרכים יעילות לחיזוק מערכת החיסון" מקשר ל-3 מוצרים (פורמולה אסטרגלוס, פורמולה אכיניצאה, כמוסות ריישי). "שנה טובה ומתוקה כדבש" מקשר ל-6 קישורים (תמצית Ma Zi Ren, תרסיס Lian Hua, 3 מוצרי אכיניצאה).</p></section>
+          <section><h3>מה נעשה אחרי GO</h3>
+            <table class="ft"><thead><tr><th>מה</th><th>היום</th><th>אחרי</th></tr></thead><tbody>
+              <tr><td>3 קישורים במאמר "5 דרכים…"</td><td>לעמודי מוצרים</td><td>קישור לעמוד הצמח (אסטרגלוס, אכינצאה, ריישי) או טקסט רגיל</td></tr>
+              <tr><td>6 קישורים במאמר "שנה טובה…"</td><td>לעמודי מוצרים</td><td>אותו דבר: עמוד הצמח או טקסט רגיל</td></tr>
+              <tr><td>שאר הטקסט, כותרות, תמונות</td><td colspan="2">ללא שינוי</td></tr>
+            </tbody></table>
+            <ul class="after-list"><li>אחרי השינוי: 0 קישורים מכל המאמרים ועמודי הצמחים למוצרים</li><li>נריץ את אותה בדיקה אחרי כל סבב תוכן</li></ul></section>
+          <section><h3>איך נבדוק</h3><p>סריקה של כל המאמרים ועמודי הצמחים: 0 קישורים לכתובות /product/.</p></section>
+          <section><h3>קישורים</h3><div class="links">
+            <a href="https://trifolium.co.il/blog/five-ways-immune-strength/" target="_blank" rel="noopener">5 דרכים לחיזוק מערכת החיסון <span>trifolium.co.il/blog/five-ways-immune-strength/</span></a>
+            <a href="https://trifolium.co.il/blog/%D7%A9%D7%A0%D7%94-%D7%98%D7%95%D7%91%D7%94-%D7%95%D7%9E%D7%AA%D7%95%D7%A7%D7%94-%D7%9B%D7%93%D7%91%D7%A9/" target="_blank" rel="noopener">שנה טובה ומתוקה כדבש <span>trifolium.co.il/blog/שנה-טובה-ומתוקה-כדבש/</span></a>
+          </div></section>
+        </div>
+        <div class="ev">
+          <figure class="shot"><button data-lb="img/r3-product-links.jpg" aria-label="הגדלת צילום המסך"><img src="img/r3-product-links.jpg" alt="קישור למוצר בתוך מאמר חיזוק מערכת החיסון" loading="lazy"></button>
+            <figcaption><b>היום:</b> במאמר "5 דרכים…" המילה "אסטרגלוס" היא קישור לעמוד מוצר (מסומן)</figcaption></figure>
+        </div>
+      </div>
+      <div class="dec" data-dec="no-product-links"></div>
+    </div>
+  </section>
+
+  <!-- 2 echinacea -->
+  <section class="slide" data-name="אכינצאה" data-id="echinacea">
+    <div class="wrap">
+      <div class="hd"><span class="num">החלטה 2 מתוך 5</span><span class="tag t2">עמוד צמח · כמו רעמת האריה</span></div>
+      <h2>אכינצאה: אנשים מחפשים "אכינצאה", בעמוד כתוב "אכיניצאה"</h2>
+      <div class="kws"><span class="kw">echinacea<em>489 חשיפות · מיקום 12.4</em></span><span class="kw">אכינצאה<em>410 חשיפות · מיקום 30.4</em></span><span class="kw">0 קליקים</span><span class="kw" style="border-style:dashed">Search Console · 3 חודשים</span></div>
+      <div class="grid">
+        <div class="txt">
+          <section><h3>מה מצאנו</h3><p>אכינצאה ברשימת הצמחים בעדיפות ראשונה שלכם. בחיפוש באנגלית העמוד בעמוד השני של גוגל, ובחיפוש בעברית רק במיקום 30. אחת הסיבות: שם הצמח בכותרת (H1) ובמקומות נוספים בעמוד כתוב "אכיניצאה", ואילו בגוגל מחפשים "אכינצאה". בכתובת העמוד כבר כתוב "אכינצאה".</p><p style="margin-top:8px">בנוסף, העמוד קצר (כ-220 מילים) ובנוי במבנה הישן ("מתי נשתמש | התוויות רפואיות…"), כמו שהיה עמוד רעמת האריה לפני השדרוג.</p></section>
+          <section><h3>מה נעשה אחרי GO</h3>
+            <table class="ft"><thead><tr><th>מה</th><th>היום</th><th>אחרי</th></tr></thead><tbody>
+              <tr><td>שם הצמח (H1)</td><td>"אכיניצאה, קיפודנית | Echinacea purpurea, Echinacea angustifolia"</td><td>"אכינצאה (קיפודנית) | Echinacea purpurea, Echinacea angustifolia"</td></tr>
+              <tr><td>Meta Title</td><td>"אכיניצאה, קיפודנית | Echinacea… | טריפוליום"</td><td>"אכינצאה (קיפודנית) – סגולות, שימושים ומחקרים | טריפוליום"</td></tr>
+              <tr><td>H2 ותוכן</td><td>3 כותרות, כ-220 מילים</td><td>כמו ברעמת האריה: "מהי אכינצאה?", "סגולות אכינצאה ושימושים עיקריים", "רכיבים פעילים", "כיצד נוטלים אכינצאה?", "תופעות לוואי". 600–800 מילים</td></tr>
+              <tr><td>שורת כותבים ו-Schema מסוג Article</td><td>אין</td><td>דנה מינקוב וניר אברהם, כמו ברעמת האריה</td></tr>
+              <tr><td>Meta Description, URL</td><td colspan="2">ללא שינוי (Meta Description נוסף בסבב 1)</td></tr>
+            </tbody></table>
+            <ul class="after-list"><li>בלי קישורים למוצרים</li><li>שמות המוצרים ("פורמולה אכיניצאה") מגיעים מ-SAP ולא משתנים כאן</li></ul></section>
+          <section><h3>לפני GO, צריך מכם</h3><p>מסמך לפני ואחרי לאישור של דנה, כמו ברעמת האריה. שאלה: לאחד את הכתיב באתר ל"אכינצאה"?</p></section>
+          <section><h3>איך נבדוק</h3><p>אחרי 4–6 שבועות בודקים ב-Search Console את המיקום על "אכינצאה" ו-"echinacea". יעד: עמוד ראשון.</p></section>
+          <section><h3>קישורים</h3><div class="links">
+            <a href="https://trifolium.co.il/blog/herbs/%D7%90%D7%9B%D7%99%D7%A0%D7%A6%D7%90%D7%94-%D7%A7%D7%99%D7%A4%D7%95%D7%93%D7%A0%D7%99%D7%AA-echinacea-purpurea-echinacea-angustifolia/" target="_blank" rel="noopener">עמוד הצמח <span>trifolium.co.il/blog/herbs/אכינצאה-קיפודנית-echinacea-purpurea-echinacea-angustifolia/</span></a>
+            <a href="https://finext-ltd.github.io/trifolium-seo/hericium.html" target="_blank" rel="noopener">לדוגמה: מה עשינו ברעמת האריה <span>finext-ltd.github.io/trifolium-seo/hericium.html</span></a>
+          </div></section>
+        </div>
+        <div class="ev">
+          <figure class="shot"><button data-lb="img/r3-echinacea.jpg" aria-label="הגדלת צילום המסך"><img src="img/r3-echinacea.jpg" alt="עמוד הצמח אכינצאה עם הכתיב אכיניצאה בכותרת" loading="lazy"></button>
+            <figcaption><b>היום:</b> ראש עמוד הצמח. הכותרת (H1): "אכיניצאה"</figcaption></figure>
+        </div>
+      </div>
+      <div class="dec" data-dec="echinacea"></div>
+    </div>
+  </section>
+
+  <!-- 3 herb-meta-2 -->
+  <section class="slide" data-name="צמחים · 20 נוספים" data-id="herb-meta-2">
+    <div class="wrap">
+      <div class="hd"><span class="num">החלטה 3 מתוך 5</span><span class="tag">עמודי צמחים · המשך סבב 1</span></div>
+      <h2>עוד 20 עמודי צמחים בעמוד הראשון של גוגל, עם הקלקה של 0.9%</h2>
+      <div class="kws"><span class="kw">18,751 חשיפות</span><span class="kw">175 קליקים</span><span class="kw">הקלקה 0.9%</span><span class="kw">מיקום 7–14</span><span class="kw" style="border-style:dashed">Search Console · 3 חודשים</span></div>
+      <div class="grid">
+        <div class="txt">
+          <section><h3>מה מצאנו</h3><p>בסבב 1 הוספנו Meta Description ל-10 עמודי הצמחים עם הכי הרבה חשיפות. ל-136 עמודי צמחים עדיין אין, וגוגל בוחר לבד משפט מהעמוד. 20 העמודים הבאים בתור (פרופוליס, פרע מחורר, שינן רפואי, ברבריס, שומר, חותם זהב, בוצין, רודיולה, גינסנג ועוד) נמצאים רובם בעמוד הראשון של גוגל, ובכל זאת מקבלים פחות מקליק אחד מכל 100 חשיפות.</p></section>
+          <section><h3>מה נעשה אחרי GO</h3>
+            <table class="ft"><thead><tr><th>מה</th><th>היום</th><th>אחרי</th></tr></thead><tbody>
+              <tr><td>Meta Description של 20 עמודי צמחים</td><td>אין. גוגל בוחר משפט מהעמוד</td><td>טקסט של 140–155 תווים לכל עמוד: שם עברי ולטיני, למה הצמח מוכר, מה יש בעמוד</td></tr>
+              <tr><td>Meta Title</td><td>כבר מקוצר ל-"| טריפוליום" (סבב 1)</td><td>ללא שינוי</td></tr>
+              <tr><td>H1, תוכן, URL</td><td colspan="2">ללא שינוי</td></tr>
+            </tbody></table>
+            <ul class="after-list"><li>אותו נוסח כמו ב-10 העמודים מסבב 1, בלי טענות ריפוי</li><li>בלי אזכור מוצרים</li></ul></section>
+          <section><h3>לפני GO, צריך מכם</h3><p>אישור לנוסח. 20 הטקסטים יופיעו במסמך לפני ואחרי. אפשר גם לחכות לתוצאות 10 העמודים מסבב 1 (באמצע ינואר) ורק אז להמשיך.</p></section>
+          <section><h3>איך נבדוק</h3><p>משווים ב-Search Console את 20 העמודים 4 שבועות לפני ו-4 שבועות אחרי. יעד: מ-0.9% ל-2% הקלקה, כ-70 קליקים נוספים בחודש.</p></section>
+          <section><h3>קישורים</h3><div class="links">
+            <a href="https://trifolium.co.il/blog/herbs/%D7%A4%D7%A8%D7%95%D7%A4%D7%95%D7%9C%D7%99%D7%A1-propolis/" target="_blank" rel="noopener">דוגמה: פרופוליס <span>trifolium.co.il/blog/herbs/פרופוליס-propolis/</span></a>
+            <a href="https://trifolium.co.il/blog/herbs/%D7%A4%D7%A8%D7%A2-%D7%9E%D7%97%D7%95%D7%A8%D7%A8-hypericum-perforatum/" target="_blank" rel="noopener">דוגמה: פרע מחורר <span>trifolium.co.il/blog/herbs/פרע-מחורר-hypericum-perforatum/</span></a>
+          </div></section>
+        </div>
+        <div class="ev">
+          <figure class="shot"><button data-lb="img/r3-herbs-gsc.jpg" aria-label="הגדלת צילום המסך"><img src="img/r3-herbs-gsc.jpg" alt="Search Console: 20 עמודי הצמחים הבאים לפי חשיפות" loading="lazy"></button>
+            <figcaption><b>Search Console:</b> עמודי הצמחים הבאים בתור, 3 חודשים. מיקום 7–14, הקלקה 0.1%–2.8%</figcaption></figure>
+        </div>
+      </div>
+      <div class="dec" data-dec="herb-meta-2"></div>
+    </div>
+  </section>
+
+  <!-- 4 blog-articles -->
+  <section class="slide" data-name="מאמרים" data-id="blog-articles">
+    <div class="wrap">
+      <div class="hd"><span class="num">החלטה 4 מתוך 5</span><span class="tag t2">מאמרים · תוכן</span></div>
+      <h2>6 מאמרים עם כמעט 10,000 חשיפות ו-45 קליקים</h2>
+      <div class="kws"><span class="kw">עצירות<em>1,764</em></span><span class="kw">חיזוק מערכת החיסון<em>1,850</em></span><span class="kw">אנמיה<em>1,520</em></span><span class="kw">זיכרון<em>1,732</em></span><span class="kw">יבלות<em>1,362</em></span><span class="kw">ויתניה<em>1,438</em></span><span class="kw" style="border-style:dashed">Search Console · 3 חודשים</span></div>
+      <div class="grid">
+        <div class="txt">
+          <section><h3>מה מצאנו</h3><p>6 מאמרים על נושאים שאנשים מחפשים הרבה קיבלו ביחד 9,666 חשיפות ו-45 קליקים ב-3 חודשים. רובם בעמוד השני או השלישי של גוגל (מיקום 14–32).</p><p style="margin-top:8px">מה חסר: ל-3 מהם אין Meta Description. ב-4 מהם אין אף כותרת H2 בתוך הטקסט (רק טקסט מודגש), כך שגוגל לא מזהה את המבנה. והמאמר על ויתניה (מיקום 6.4) לא מזכיר את השם שרוב האנשים מחפשים: "אשווגנדה".</p></section>
+          <section><h3>מה נעשה אחרי GO</h3>
+            <table class="ft"><thead><tr><th>מה</th><th>היום</th><th>אחרי</th></tr></thead><tbody>
+              <tr><td>Meta Title של 6 המאמרים</td><td>"… - טריפוליום - בית מרקחת לצמחי מרפא"</td><td>כותרת ממוקדת + "| טריפוליום". למשל "ויתניה (אשווגנדה) – Withania somnifera | טריפוליום"</td></tr>
+              <tr><td>Meta Description</td><td>חסר ב-3 מאמרים</td><td>חדש ב-6 המאמרים</td></tr>
+              <tr><td>H2 בתוך המאמר</td><td>אין ב-4 מאמרים</td><td>הטקסט המודגש הקיים הופך ל-H2, בלי לשנות את הנוסח</td></tr>
+              <tr><td>סיומת Meta Title לכל המאמרים</td><td>"- טריפוליום - בית מרקחת לצמחי מרפא"</td><td>"| טריפוליום", כמו בעמודי הצמחים</td></tr>
+              <tr><td>H1, תוכן, URL</td><td colspan="2">ללא שינוי</td></tr>
+            </tbody></table>
+            <ul class="after-list"><li>בלי קישורים למוצרים</li><li>מאמר ויתניה: "אשווגנדה" רק ב-Meta Title ובפסקת הפתיחה</li></ul></section>
+          <section><h3>לפני GO, צריך מכם</h3><p>אישור לנוסחים (מסמך לפני ואחרי). שאלה: אפשר להוסיף "אשווגנדה" לשם הצמח במאמר ובעמוד הצמח?</p></section>
+          <section><h3>איך נבדוק</h3><p>אחרי 4–6 שבועות: חשיפות, קליקים ומיקום של 6 המאמרים ב-Search Console, ובמיוחד "אשווגנדה".</p></section>
+          <section><h3>קישורים</h3><div class="links">
+            <a href="https://trifolium.co.il/blog/%D7%94%D7%9B%D7%9C-%D7%A2%D7%9C-%D7%A2%D7%A6%D7%99%D7%A8%D7%95%D7%AA-%D7%A1%D7%99%D7%91%D7%95%D7%AA-%D7%95%D7%98%D7%99%D7%A4%D7%95%D7%9C-%D7%98%D7%91%D7%A2%D7%99/" target="_blank" rel="noopener">עצירות <span>trifolium.co.il/blog/הכל-על-עצירות-סיבות-וטיפול-טבעי/</span></a>
+            <a href="https://trifolium.co.il/blog/withania-somnifera/" target="_blank" rel="noopener">ויתניה <span>trifolium.co.il/blog/withania-somnifera/</span></a>
+          </div></section>
+        </div>
+        <div class="ev">
+          <figure class="shot"><button data-lb="img/r3-blog-gsc.jpg" aria-label="הגדלת צילום המסך"><img src="img/r3-blog-gsc.jpg" alt="Search Console: 6 מאמרים עם חשיפות רבות וקליקים מעטים" loading="lazy"></button>
+            <figcaption><b>Search Console:</b> 6 המאמרים, 3 חודשים. 45 קליקים מ-9,666 חשיפות</figcaption></figure>
+        </div>
+      </div>
+      <div class="dec" data-dec="blog-articles"></div>
+    </div>
+  </section>
+
+  <!-- 5 ga4-clean -->
+  <section class="slide" data-name="מדידה" data-id="ga4-clean">
+    <div class="wrap">
+      <div class="hd"><span class="num">החלטה 5 מתוך 5</span><span class="tag">מדידה · Google Analytics</span></div>
+      <h2>Google Analytics סופר כפול: חצי מהתנועה "ישירה" וכמעט כל ביקור "המרה"</h2>
+      <div class="kws"><span class="kw">8,124 ביקורים<em>28 ימים</em></span><span class="kw">Direct 50%</span><span class="kw">19,625 המרות</span><span class="kw">94% ביקורים עם המרה</span><span class="kw" style="border-style:dashed">Search Console · 3 חודשים</span></div>
+      <div class="grid">
+        <div class="txt">
+          <section><h3>מה מצאנו</h3><p>כדי לדעת מה הקידום מכניס צריך מדידה נקייה, והיום היא לא נקייה:</p><p style="margin-top:8px"><b>תנועה ישירה מנופחת.</b> ב-28 הימים האחרונים 4,031 ביקורים (50%) רשומים כ"ישירים", יותר מהתנועה מגוגל. בסוף נובמבר הייתה קפיצה לכ-800 ביקורים ביום. זה דפוס של בוטים, לא של לקוחות.</p><p style="margin-top:8px"><b>המרות לא אמינות.</b> רק 2 אירועים מוגדרים כהמרה (purchase ו-ads_conversion_PURCHASE_1), ובכל זאת נרשמו 19,625 המרות ב-8,124 ביקורים. כנראה תג ההמרה של Google Ads נשלח גם בעמודים שאינם רכישה.</p></section>
+          <section><h3>מה נעשה אחרי GO</h3>
+            <table class="ft"><thead><tr><th>מה</th><th>היום</th><th>אחרי</th></tr></thead><tbody>
+              <tr><td>אירוע ההמרה של Google Ads</td><td>נספר כמעט בכל ביקור</td><td>בודקים איפה הוא נשלח ומתקנים כך שיישלח רק בעמוד התודה אחרי רכישה</td></tr>
+              <tr><td>הגדרת המרות</td><td>2 אירועים</td><td>purchase כהמרה הראשית. אופציונלי: קליק ל-WhatsApp, טלפון וטופס צור קשר כהמרות משניות</td></tr>
+              <tr><td>תנועת בוטים</td><td>נכנסת לדוחות</td><td>דוח "אורגני נקי" (גוגל בלבד) לסיכומים החודשיים, ובדיקת חסימת בוטים ב-Cloudflare</td></tr>
+              <tr><td>האתר, הקופה, המחירים</td><td colspan="2">ללא שינוי</td></tr>
+            </tbody></table>
+            <ul class="after-list"><li>לא נוגעים בנתוני העבר</li><li>אם התג מגיע מ-Google Ads, נתאם עם מי שמנהל את הקמפיינים לפני שינוי</li></ul></section>
+          <section><h3>לפני GO, צריך מכם</h3><p>מי מנהל את Google Ads ואת Tag Manager? ואילו פעולות חשובות לכם חוץ מרכישה (WhatsApp, טלפון, טופס)?</p></section>
+          <section><h3>איך נבדוק</h3><p>אחרי שבוע: מספר ההמרות קרוב למספר ההזמנות ב-WooCommerce, ואחוז התנועה הישירה יורד.</p></section>
+          <section><h3>קישורים</h3><div class="links">
+            <a href="https://analytics.google.com/" target="_blank" rel="noopener">Google Analytics <span>analytics.google.com/</span></a>
+          </div></section>
+        </div>
+        <div class="ev">
+          <figure class="shot"><button data-lb="img/r3-ga4.jpg" aria-label="הגדלת צילום המסך"><img src="img/r3-ga4.jpg" alt="Google Analytics: קפיצה בתנועה הישירה בסוף נובמבר" loading="lazy"></button>
+            <figcaption><b>Google Analytics, 28 ימים:</b> הקו הכחול הוא תנועה ישירה, הירוק תנועה מגוגל</figcaption></figure>
+        </div>
+      </div>
+      <div class="dec" data-dec="ga4-clean"></div>
+    </div>
+  </section>
+
+  <!-- 6 summary -->
+  <section class="slide" data-name="סיכום">
+    <div class="wrap">
+      <div class="hd"><span class="num">סיכום סבב 3</span></div>
+      <h2>איפה כל החלטה עומדת</h2>
+      <p class="progress" id="progress"></p>
+      <table class="stack"><thead><tr><th>החלטה</th><th>ההחלטה שלכם</th><th>ביצוע</th><th>מה נשאר</th><th>הערה / הצעה</th></tr></thead><tbody id="sum"></tbody></table>
+      <p class="banner" id="conn">מתחבר לשמירה המשותפת…</p>
+      <h2 class="logh">יומן ביצוע</h2>
+      <p class="meta">כל שינוי שבוצע באתר: מה היה לפני, מה אחרי, איך בדקנו ואיך מחזירים אחורה.</p>
+      <div id="log"><p class="meta">טוען…</p></div>
+    </div>
+  </section>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-label="צילום מסך מוגדל"><img alt=""></div>
+
+<script src="config.js"></script>
+<script>
+{
+const ITEMS=[{id:'no-product-links',t:'הסרת 9 קישורים למוצרים מ-2 מאמרים'},{id:'echinacea',t:'אכינצאה – כתיב, H1 ושדרוג עמוד הצמח'},{id:'herb-meta-2',t:'Meta Description ל-20 עמודי צמחים נוספים'},{id:'blog-articles',t:'6 מאמרים – Meta, H2 ואשווגנדה'},{id:'ga4-clean',t:'ניקוי המדידה ב-Google Analytics'}];
+const deck=document.getElementById('deck'),slides=[...deck.children],dots=document.getElementById('dots');
+dots.innerHTML=slides.map((s,i)=>`<button data-go="${i}" aria-label="${s.dataset.name}">${i===0?'·':i===slides.length-1?'Σ':i}</button>`).join('');
+const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({inline:'start',block:'nearest'});};
+let cur=0;
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){cur=slides.indexOf(e.target);[...dots.children].forEach((d,j)=>d.setAttribute('aria-current',j===cur));if(cur){try{history.replaceState(null,'','#s'+cur)}catch(_){}}}},{root:deck,threshold:.6});
+slides.forEach(s=>io.observe(s));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go);const l=e.target.closest('[data-lb]');if(l){lb.querySelector('img').src=l.dataset.lb;lb.classList.add('on')}});
+const lb=document.getElementById('lb');lb.addEventListener('click',()=>lb.classList.remove('on'));
+document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{if(e.target.closest('textarea'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')go(cur+1);if(e.key==='ArrowRight')go(cur-1);});
+const m=/^#s(\d+)$/.exec(location.hash);if(m)setTimeout(()=>go(+m[1]),60);
+
+// Decisions are stored in a Google Sheet through a Google Apps Script web app (see apps-script/Code.gs).
+const ENDPOINT=window.GNG_ENDPOINT||'';
+const ROUND='r3';
+const state={};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>{if(!t)return'';const d=new Date(t);if(isNaN(d))return'';return d.toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})};
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(_){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}},del:k=>{try{localStorage.removeItem(k)}catch(_){}}};
+document.querySelectorAll('[data-dec]').forEach(el=>{
+  const id=el.dataset.dec;
+  el.innerHTML=`<div class="q">מה ההחלטה שלכם?</div>
+  <div class="choice" role="group" aria-label="החלטה"><button class="btn go" aria-pressed="false" data-v="go">GO</button><button class="btn no" aria-pressed="false" data-v="nogo">NO-GO</button></div>
+  <div class="note"><label for="n-${id}">הערה, או ההצעה שלכם אם NO-GO</label><textarea id="n-${id}" placeholder="למשל: מסכימים, אבל בלי לשנות את ה-H1 של…"></textarea>
+  <div class="row"><label class="nm"><span>השם שלך</span><input type="text" autocomplete="name" maxlength="60"></label><button class="save" disabled>שמירה</button><span class="st" aria-live="polite"></span></div></div>`;
+  const ta=el.querySelector('textarea'),sv=el.querySelector('.save'),st=el.querySelector('.st'),nm=el.querySelector('.nm input');
+  nm.value=ls.get('gng-name')||'';
+  let pick=null;
+  const paint=()=>{el.querySelectorAll('.btn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===pick));};
+  el._set=d=>{if(!sv.disabled)return;pick=d?.status||null;if(document.activeElement!==ta)ta.value=d?.note||'';paint();st.textContent=d?.at?`נשמר ${fmt(d.at)}${d.name?' · '+d.name:''}`:'';};
+  const dirty=()=>{sv.disabled=false;st.textContent='יש שינוי שלא נשמר';};
+  el.querySelectorAll('.btn').forEach(b=>b.onclick=()=>{pick=pick===b.dataset.v?null:b.dataset.v;paint();dirty();});
+  ta.oninput=()=>{dirty();ls.set('gng-draft-'+id,ta.value)};
+  nm.oninput=()=>{ls.set('gng-name',nm.value.trim());document.querySelectorAll('.nm input').forEach(x=>{if(x!==nm)x.value=nm.value})};
+  const dr=ls.get('gng-draft-'+id);if(dr){ta.value=dr;}
+  sv.onclick=async()=>{
+    const name=nm.value.trim();
+    if(!name){st.textContent='כתבו את השם שלכם לפני השמירה.';nm.focus();return;}
+    if(!ENDPOINT){st.textContent='השמירה עוד לא מחוברת. ההחלטה לא נשמרה.';return;}
+    const rec={round:ROUND,id,status:pick||'',note:ta.value.trim().slice(0,2000),name:name.slice(0,60)};
+    sv.disabled=true;st.textContent='שומר…';
+    try{
+      const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(rec)});
+      const j=await r.json();
+      if(!j.ok)throw new Error(j.error||'save failed');
+      ls.del('gng-draft-'+id);
+      state[id]={status:rec.status,note:rec.note,name:rec.name,at:j.at||Date.now()};
+      el._set(state[id]);renderSum();
+    }catch(err){sv.disabled=false;st.textContent='לא נשמר. בדקו את החיבור ונסו שוב.';}
+  };
+});
+
+// Execution status per decision, from log.json "status".
+const STATUS={};
+const stChip=x=>`<span class="chip ${x.state==='done'?'go':x.state==='partial'?'part':x.state==='blocked'?'block':'wait'}">${esc(x.label)}</span>`;
+const paintStatus=()=>{
+  document.querySelectorAll('section.slide[data-id]').forEach(sec=>{
+    const x=STATUS[sec.dataset.id];if(!x)return;
+    let b=sec.querySelector('.stbox');
+    if(!b){b=document.createElement('div');const hd=sec.querySelector('.hd');hd.insertAdjacentElement('afterend',b);}
+    b.className='stbox '+(x.state==='done'?'done':x.state==='partial'?'part':x.state==='blocked'?'block':'');
+    b.innerHTML=`<span class="k">סטטוס ביצוע</span>${stChip(x)}<p>${esc(x.next)}</p>`;
+  });
+  const ids=ITEMS.map(i=>i.id),done=ids.filter(i=>STATUS[i]?.state==='done').length,part=ids.filter(i=>STATUS[i]?.state==='partial').length,blk=ids.filter(i=>STATUS[i]?.state==='blocked').length;
+  const pr=document.getElementById('progress');if(pr)pr.textContent=`${done} מתוך ${ids.length} בוצעו`+(part?` · ${part} חלקית`:'')+(blk?` · ${blk} ממתינה להחלטה שלכם`:'');
+};
+const renderSum=()=>{document.getElementById('sum').innerHTML=ITEMS.map(it=>{const d=state[it.id]||{};const c=d.status==='go'?'<span class="chip go">GO</span>':d.status==='nogo'?'<span class="chip no">NO-GO</span>':'<span class="chip wait">ממתין</span>';const x=STATUS[it.id];return`<tr><td data-l="החלטה">${esc(it.t)}</td><td data-l="ההחלטה שלכם">${c}${d.name?'<br><span class="meta">'+esc(d.name)+' · '+esc(fmt(d.at))+'</span>':''}</td><td data-l="ביצוע">${x?stChip(x):'<span class="chip wait">טרם בוצע</span>'}</td><td data-l="מה נשאר">${x?esc(x.next):''}</td><td data-l="הערה">${esc(d.note)}</td></tr>`}).join('');};
+renderSum();
+const conn=document.getElementById('conn');
+const load=async()=>{
+  if(!ENDPOINT){conn.textContent='השמירה עוד לא מחוברת. אפשר לעיין, אבל החלטות לא יישמרו.';return;}
+  const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),10000);
+  try{
+    const r=await fetch(ENDPOINT+'?round='+ROUND,{signal:ctl.signal});const j=await r.json();clearTimeout(tm);
+    const ds=j.decisions||{};for(const k of Object.keys(state))delete state[k];
+    for(const k of Object.keys(ds)){const v=ds[k]||{};state[k]={status:String(v.status||''),note:String(v.note||''),name:String(v.name||''),at:v.at||''};}
+    document.querySelectorAll('[data-dec]').forEach(el=>el._set(state[el.dataset.dec]));renderSum();
+    conn.textContent='ההחלטות נשמרות ומשותפות לכל מי שפותח את הדף. עודכן '+fmt(Date.now())+'.';
+  }catch(_){clearTimeout(tm);conn.textContent='לא הצלחנו לטעון החלטות שמורות. רעננו את הדף.';}
+};
+
+// Change log: every change made on the site, read from log.json in this repo.
+const LOGNAME={'no-product-links':'1 · קישורים למוצרים','echinacea':'2 · אכינצאה','herb-meta-2':'3 · 20 צמחים','blog-articles':'4 · מאמרים','ga4-clean':'5 · Google Analytics'};
+const cell=v=>{v=String(v??'');return /^(https?:|\/)/.test(v)||/^[\w֐-׿-]+$/.test(v)&&v.includes('-')?'<code>'+esc(v)+'</code>':esc(v)};
+fetch('log.json?'+Date.now()).then(r=>r.json()).then(j=>{
+  Object.assign(STATUS,j.status||{});paintStatus();renderSum();
+  const es=(j.entries||[]).filter(e=>LOGNAME[e.item]).sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+  const box=document.getElementById('log');
+  if(!es.length){box.innerHTML='<p class="meta">עוד לא בוצעו שינויים באתר.</p>';return;}
+  box.innerHTML=es.map(e=>{const d=new Date(e.at);const when=isNaN(d)?'':d.toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit',year:'numeric'})+' '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
+    const st=e.status==='done'?'<span class="chip go">בוצע</span>':e.status==='rolled-back'?'<span class="chip no">הוחזר</span>':'<span class="chip wait">מתוכנן</span>';
+    return `<article class="lg-e"><div class="lg-h">${st}<b>${esc(LOGNAME[e.item]||e.item)}</b><span class="meta">${esc(when)}${e.by?' · '+esc(e.by):''}</span></div>
+    <p>${esc(e.action)}</p>
+    <table class="stack"><thead><tr><th>מה</th><th>לפני</th><th>אחרי</th></tr></thead><tbody>${(e.changes||[]).map(c=>`<tr><td data-l="מה">${esc(c.what)}</td><td data-l="לפני">${cell(c.before)}</td><td data-l="אחרי">${cell(c.after)}</td></tr>`).join('')}</tbody></table>
+    ${e.check?`<p class="meta"><b>בדיקה:</b> ${esc(e.check)}</p>`:''}${e.rollback?`<p class="meta"><b>החזרה אחורה:</b> ${esc(e.rollback)}</p>`:''}</article>`}).join('');
+}).catch(()=>{document.getElementById('log').innerHTML='<p class="meta">לא הצלחנו לטעון את יומן הביצוע.</p>'});
+load();setInterval(()=>{if(!document.hidden)load()},60000);
+}
+</script>
+</body>
+</html>
